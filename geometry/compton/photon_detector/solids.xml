@@ -28,7 +28,7 @@
 <box lunit="mm" name="tungsten_fingers_solid" x="shields_dimX" y="shields_dimY" z="tungsten_finger_dimZ" />
 
 <box lunit="mm" name="tungsten_finger_scintillator_solid" x="7" y="80" z="10" />
-<box lunit="mm" name="tungsten_fingers_scintillator_solid" x="shields_dimX" y="shields_dimY" z="10" />
+<box lunit="mm" name="tungsten_fingers_scintillator_solid" x="shields_dimX" y="shields_dimY+2.1" z="10" />
 
 <box lunit="mm" name="lead_tungstate_det_solid" x="30" y="30" z="200" />
 <box lunit="mm" name="lead_shield" x="shields_dimX+5" y="shields_dimY+5" z="lead_shield_dimZ" />
@@ -37,7 +37,7 @@
 <box lunit="mm" name="styrofoam" x="shields_dimX" y="shields_dimY" z="Cover_to_shield_dimZ" />
 
 <box lunit="mm" name="Copper_shield_solid" x="shields_dimX" y="shields_dimY" z="Copper_shield_dimZ" />
-<tube lunit="mm" name="CopperCut_solid" rmin="0." rmax="Hollow_tube_radius" z="Copper_shield_dimZ" startphi="0" deltaphi="360" aunit="degree" />
+<tube lunit="mm" name="CopperCut_solid" rmin="0." rmax="Hollow_tube_radius" z="Copper_shield_dimZ+0.1" startphi="0" deltaphi="360" aunit="degree" />
 
 <subtraction name="sol_Copper_shield">
   <first ref="Copper_shield_solid"/>
@@ -46,7 +46,7 @@
 </subtraction>
 
 <box lunit="mm" name="AlCover_solid" x="shields_dimX" y="shields_dimY" z="AlCover_dimZ" />
-<tube lunit="mm" name="AlCoverCut_solid" rmin="0." rmax="Hollow_tube_radius" z="AlCover_dimZ" startphi="0" deltaphi="360" aunit="degree" />
+<tube lunit="mm" name="AlCoverCut_solid" rmin="0." rmax="Hollow_tube_radius" z="AlCover_dimZ+0.1" startphi="0" deltaphi="360" aunit="degree" />
 
 <subtraction name="sol_AlCover">
   <first ref="AlCover_solid" />
@@ -55,7 +55,7 @@
 </subtraction>
 
 <box lunit="mm" name="Al_shield_solid" x="shields_dimX" y="shields_dimY" z="Al_shield_dimZ" />
-<tube lunit="mm" name="Al_shieldCut_solid" rmin="0." rmax="Hollow_tube_radius" z="Al_shield_dimZ" startphi="0" deltaphi="360" aunit="degree" />
+<tube lunit="mm" name="Al_shieldCut_solid" rmin="0." rmax="Hollow_tube_radius" z="Al_shield_dimZ+0.1" startphi="0" deltaphi="360" aunit="degree" />
 <subtraction name="sol_Al_shield" >
   <first ref="Al_shield_solid" />
   <second ref="Al_shieldCut_solid" />

@@ -248,7 +248,7 @@
 
 <!-- _tungsten _fingers 7/6/16 -->
 <volume name="tungsten_finger_log">
-  <materialref ref="G4_Galactic"/>
+  <materialref ref="G4_W"/>
   <solidref ref="tungsten_finger_solid"/>
   <auxiliary auxtype="Color" auxvalue="#0000FF22"/>
 </volume>
