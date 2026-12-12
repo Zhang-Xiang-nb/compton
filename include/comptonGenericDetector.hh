@@ -13,6 +13,9 @@
 
 #include <map>
 #include <list>
+#include <unordered_map>
+#include <unordered_set>
+#include <string>
 
 /*!
       Default detector class.  This will record information on:
@@ -243,6 +246,8 @@ class comptonGenericDetector : public G4VSensitiveDetector {
       G4int GetDetNo() const { return fDetNo; }
 
     private:
+      std::unordered_map<G4int, std::string> fTrackDebugMap;
+      std::unordered_set<G4int> fRecordedTrackIDs;
       comptonGenericDetectorHitCollection *fHitColl;
       comptonGenericDetectorSumCollection *fSumColl;
 

@@ -1,6 +1,6 @@
 # Use this open statement to create an OpenGL view:
 /control/macroPath macros
-/vis/open OGL 600x600-0+0
+/vis/open OGLSQt
 
 # This is the current working geometry
 /compton/geometry/setfile geometry/compton/ComptonGeometry.gdml
@@ -8,14 +8,20 @@
 
 /compton/physlist/synchrotron/enable
 
+/run/verbose 0
+/tracking/verbose 0
+
 /compton/field/add 1 map_directory/20/dipole_magnetic_field_20_1.txt
 /compton/field/add 2 map_directory/20/dipole_magnetic_field_20_2.txt
 /compton/field/add 3 map_directory/20/dipole_magnetic_field_20_3.txt
 /compton/field/add 4 map_directory/20/dipole_magnetic_field_20_4.txt
 /compton/field/globalscale 0.97886
 
+
 /run/initialize
+
 /compton/printgeometry false
+#/tracking/verbose 2
 
 /control/execute vis/vis.mac
 
@@ -33,19 +39,21 @@
 /compton/evgen/beam/direction 0 0.0000 1
 
 #
-/compton/SD/disable_all
-/compton/SD/enable 41
-/compton/SD/detect lowenergyneutral 41
-/compton/SD/detect secondaries 41
-/compton/SD/detect boundaryhits 41
+#/compton/SD/enable_all
+/compton/SD/print_all
+/compton/SD/enable 21
+/compton/SD/detect lowenergyneutral 21
+/compton/SD/detect secondaries 21
+/compton/SD/detect boundaryhits 21
 
 
 /compton/filename comptonout2.root
 /compton/seed 42
 
-#/run/beamOn 1000
+/run/beamOn 1000
 
 /vis/enable
 /vis/viewer/flush
+#/compton/SD/summary
 
 

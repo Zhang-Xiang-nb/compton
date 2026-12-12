@@ -14,6 +14,8 @@
 #include "G4TrajectoryPoint.hh"
 
 #include <sstream>
+#include <iomanip>
+#include "G4Event.hh"
 
 std::list<comptonGenericDetector*> comptonGenericDetector::fGenericDetectors = std::list<comptonGenericDetector*>();
 
@@ -114,6 +116,8 @@ void comptonGenericDetector::Initialize(G4HCofThisEvent*)
     fSumColl = new comptonGenericDetectorSumCollection(SensitiveDetectorName, collectionName[1]);
 
     fSumMap.clear();
+    fTrackDebugMap.clear();
+    fRecordedTrackIDs.clear();
 }
 
 G4bool comptonGenericDetector::ProcessHits(G4Step* step, G4TouchableHistory*)
@@ -126,6 +130,7 @@ G4bool comptonGenericDetector::ProcessHits(G4Step* step, G4TouchableHistory*)
     // - if we do write an individual hit we return true
 
     // Ignore this detector if disabled as set by /compton/SD/disable
+
     if (! fEnabled) {
         static bool has_been_warned = false;
         if (! has_been_warned) {
@@ -146,6 +151,9 @@ G4bool comptonGenericDetector::ProcessHits(G4Step* step, G4TouchableHistory*)
     G4StepPoint* prepoint  = step->GetPreStepPoint();
     G4StepPoint* postpoint = step->GetPostStepPoint();
     G4ParticleDefinition* particle = track->GetDefinition();
+
+    const G4Step* massStep = track->GetStep();
+    G4bool isParallelWorld = (step != massStep);
 
     // Get copy ID from touchable history
     G4TouchableHistory* hist = (G4TouchableHistory*) (prepoint->GetTouchable());
@@ -264,7 +272,74 @@ G4bool comptonGenericDetector::ProcessHits(G4Step* step, G4TouchableHistory*)
 
 
     /////////////////////////////////////////////////////
+    if(isParallelWorld&&step->GetStepLength() <= 0) {
+        // Ignore hits in parallel worlds for now
+        return false;
+    }
+    if (isParallelWorld&&!fRecordedTrackIDs.insert(track->GetTrackID()).second){
+        // Ignore repeated hits in the same volume for the same track
+        return false;
+    }
+    //the code below is for debugging purposes, to check if the same track is hitting the same volume multiple times
+    /*if (fDetNo == 1) {
 
+        G4int trackID = track->GetTrackID();
+
+        auto* preVol = prepoint->GetPhysicalVolume();
+        auto* postVol = postpoint->GetPhysicalVolume();
+
+        // Store the debugging information instead of printing it.
+        std::ostringstream msg;
+
+        msg << std::setprecision(16)
+            << " Event: "
+            << G4RunManager::GetRunManager()
+                ->GetCurrentEvent()->GetEventID()
+
+            << " Track: " << trackID
+            << " Step: " << track->GetCurrentStepNumber()
+
+            << " StepLength: " << step->GetStepLength()
+            << " TrackLength: " << track->GetTrackLength()
+
+            << " PreVolume: "
+            << (preVol ? preVol->GetName() : "NULL")
+
+            << " PostVolume: "
+            << (postVol ? postVol->GetName() : "NULL")
+
+            << " PreStatus: " << prepoint->GetStepStatus()
+            << " PostStatus: " << postpoint->GetStepStatus()
+
+            << " PrePosition: " << prepoint->GetPosition()
+            << " PostPosition: " << postpoint->GetPosition()
+
+            << " PrePz: " << prepoint->GetMomentum().z()
+            << " PostPz: " << postpoint->GetMomentum().z()
+
+            << " BoundaryMode: " << fDetectBoundaryHits;
+
+        auto it = fTrackDebugMap.find(trackID);
+
+        if (it == fTrackDebugMap.end()) {
+
+            // First hit: store information without printing.
+            fTrackDebugMap[trackID] = msg.str();
+
+        } else {
+
+            // Repeated hit detected.
+            G4cout << "===== REPEATED HIT DETECTED ====="
+                << G4endl;
+
+            G4cout << "Original hit: "
+                << it->second << G4endl;
+
+            G4cout << "Repeated hit: "
+                << msg.str() << G4endl;
+        }
+    }*/
+    
     comptonGenericDetectorHit* hit = new comptonGenericDetectorHit(fDetNo, copyID);
     fHitColl->insert(hit);
 
